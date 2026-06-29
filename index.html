@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Wedding Invitation</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== LANGUAGE SWITCHER ===== -->
+  <div class="lang-switcher" id="langSwitcher">
+    <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+    <span class="lang-divider">|</span>
+    <button class="lang-btn" data-lang="ms" onclick="setLang('ms')">BM</button>
+  </div>
+
+  <!-- ===== BGM CONTROL ===== -->
+  <div class="bgm-control" id="bgmControl">
+    <button class="bgm-btn" id="bgmBtn" onclick="toggleBGM()" title="Toggle Music">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+        <path d="M9 3v10.55A4 4 0 1 0 11 17V7h4V3H9z"/>
+      </svg>
+    </button>
+    <div class="bgm-label" id="bgmLabel">♪ Music</div>
+  </div>
+
+  <!-- ===== AUDIO ELEMENT ===== -->
+  <!-- 
+    HOW TO CHANGE BGM:
+    Replace the src in the <source> tag below with your audio file path.
+    Supported formats: mp3, ogg, wav
+    Place your audio file in the /audio/ folder.
+    Example: <source src="audio/your-song.mp3" type="audio/mpeg" />
+  -->
+  <audio id="bgmAudio" loop>
+    <source src="audio/bgm.mp3" type="audio/mpeg" />
+    <source src="audio/bgm.ogg" type="audio/ogg" />
+  </audio>
+
+  <!-- ===== ENVELOPE SCENE ===== -->
+  <div class="envelope-scene" id="envelopeScene">
+    <div class="petals-bg" id="petalsBg"></div>
+
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <!-- Envelope body -->
+      <div class="envelope" id="envelope">
+        <!-- Envelope flap (top) -->
+        <div class="envelope-flap" id="envelopeFlap"></div>
+
+        <!-- Envelope front -->
+        <div class="envelope-front">
+          <!-- Wax seal -->
+          <div class="wax-seal" id="waxSeal">
+            <div class="seal-circle">
+              <div class="seal-inner">
+                <!-- 
+                  CHANGEABLE NAME ON SEAL:
+                  Edit config.js → sealName: "Your Names Here"
+                -->
+                <span class="seal-text" id="sealText">A & R</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Envelope left/right folds -->
+        <div class="envelope-fold-left"></div>
+        <div class="envelope-fold-right"></div>
+        <div class="envelope-fold-bottom"></div>
+      </div>
+
+      <!-- Card rising from envelope -->
+      <div class="invite-card" id="inviteCard">
+        <div class="card-inner">
+          <div class="card-ornament top-ornament">❧</div>
+
+          <div class="card-content">
+            <p class="card-together" data-en="Together with their families" data-ms="Bersama keluarga mereka" id="txt-together">Together with their families</p>
+
+            <h1 class="card-names" id="cardNames">
+              <!-- Set via config.js -->
+              Ahmad & Rina
+            </h1>
+
+            <p class="card-invite-text" data-en="request the honour of your presence at their wedding celebration" data-ms="menjemput anda ke majlis perkahwinan mereka" id="txt-invite">request the honour of your presence at their wedding celebration</p>
+
+            <div class="card-divider">
+              <span>✦</span>
+            </div>
+
+            <div class="card-date-section">
+              <p class="card-day" id="cardDay">Saturday</p>
+              <p class="card-date" id="cardDate">14 February 2026</p>
+              <p class="card-time" id="cardTime">11:00 AM — 3:00 PM</p>
+            </div>
+
+            <div class="card-divider">
+              <span>✦</span>
+            </div>
+
+            <div class="card-venue-section">
+              <p class="card-venue-label" data-en="VENUE" data-ms="TEMPAT" id="txt-venue">VENUE</p>
+              <p class="card-venue-name" id="venueName">Dewan Besar Utama</p>
+              <p class="card-venue-addr" id="venueAddr">Jalan Bunga Raya, Kuala Lumpur</p>
+            </div>
+          </div>
+
+          <div class="card-ornament bottom-ornament">❦</div>
+
+          <button class="open-invite-btn" id="openInviteBtn" onclick="openFullInvite()"
+            data-en="Open Invitation" data-ms="Buka Jemputan">
+            Open Invitation
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Click to open hint -->
+    <div class="open-hint" id="openHint">
+      <div class="hint-pulse"></div>
+      <span class="hint-text" data-en="Tap to open" data-ms="Ketuk untuk buka" id="txt-hint">Tap to open</span>
+    </div>
+  </div>
+
+  <!-- ===== FULL INVITATION PAGE ===== -->
+  <div class="full-invite" id="fullInvite">
+
+    <!-- Section 1: Hero -->
+    <section class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="petals-hero" id="petalsHero"></div>
+      <div class="hero-content">
+        <p class="hero-sub" data-en="The Wedding of" data-ms="Perkahwinan" id="txt-hero-sub">The Wedding of</p>
+        <h1 class="hero-names" id="heroNames">Ahmad & Rina</h1>
+        <div class="hero-date-badge">
+          <span id="heroBadgeDate">14 · 02 · 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Bismillah / Opening -->
+    <section class="bismillah-section">
+      <div class="section-petals"></div>
+      <div class="bismillah-content">
+        <p class="arabic-text">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+        <p class="bismillah-translation" data-en="In the name of Allah, the Most Gracious, the Most Merciful" data-ms="Dengan nama Allah Yang Maha Pemurah lagi Maha Mengasihani" id="txt-bismillah">In the name of Allah, the Most Gracious, the Most Merciful</p>
+
+        <div class="section-divider-ornament">❧ ✦ ❦</div>
+
+        <p class="invite-para" data-en="With great joy and humble hearts, we invite you to share in the celebration of our union. Your presence will make this day even more special and memorable." data-ms="Dengan penuh kegembiraan dan hati yang rendah diri, kami menjemput anda untuk berkongsi kegembiraan penyatuan kami. Kehadiran anda akan menjadikan hari ini lebih istimewa dan bermakna." id="txt-para1">
+          With great joy and humble hearts, we invite you to share in the celebration of our union. Your presence will make this day even more special and memorable.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 3: Couple -->
+    <section class="couple-section">
+      <div class="couple-container">
+        <div class="groom-side">
+          <div class="person-photo-ring">
+            <div class="person-photo groom-photo">
+              <span class="photo-placeholder">🤵</span>
+            </div>
+          </div>
+          <p class="person-name" id="groomName">Ahmad bin Abdullah</p>
+          <p class="person-parents" data-en="Son of" data-ms="Putera" id="txt-son">Son of</p>
+          <p class="person-parent-names" id="groomParents">Hj. Abdullah & Hjh. Fatimah</p>
+        </div>
+
+        <div class="couple-heart">
+          <span>♥</span>
+        </div>
+
+        <div class="bride-side">
+          <div class="person-photo-ring">
+            <div class="person-photo bride-photo">
+              <span class="photo-placeholder">👰</span>
+            </div>
+          </div>
+          <p class="person-name" id="brideName">Rina binti Hassan</p>
+          <p class="person-parents" data-en="Daughter of" data-ms="Puteri" id="txt-daughter">Daughter of</p>
+          <p class="person-parent-names" id="brideParents">En. Hassan & Pn. Salmah</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Event Details -->
+    <section class="events-section">
+      <div class="events-header">
+        <h2 class="section-title" data-en="Event Details" data-ms="Butiran Majlis" id="txt-events-title">Event Details</h2>
+        <div class="title-underline">✦</div>
+      </div>
+
+      <div class="events-grid">
+        <!-- Akad Nikah -->
+        <div class="event-card">
+          <div class="event-icon">🕌</div>
+          <h3 class="event-name" data-en="Akad Nikah" data-ms="Akad Nikah" id="txt-akad">Akad Nikah</h3>
+          <p class="event-detail" id="akadDate">Saturday, 14 February 2026</p>
+          <p class="event-detail" id="akadTime">9:00 AM</p>
+          <p class="event-venue" id="akadVenue">Masjid Al-Hasanah</p>
+          <p class="event-addr" id="akadAddr">Jalan Masjid, Kuala Lumpur</p>
+          <a class="event-map-btn" id="akadMapBtn" href="https://maps.google.com" target="_blank" data-en="📍 Get Directions" data-ms="📍 Dapatkan Arah">📍 Get Directions</a>
+        </div>
+
+        <!-- Reception -->
+        <div class="event-card">
+          <div class="event-icon">🌺</div>
+          <h3 class="event-name" data-en="Wedding Reception" data-ms="Majlis Perkahwinan" id="txt-reception">Wedding Reception</h3>
+          <p class="event-detail" id="receptionDate">Saturday, 14 February 2026</p>
+          <p class="event-detail" id="receptionTime">11:00 AM — 3:00 PM</p>
+          <p class="event-venue" id="receptionVenue">Dewan Besar Utama</p>
+          <p class="event-addr" id="receptionAddr">Jalan Bunga Raya, Kuala Lumpur</p>
+          <a class="event-map-btn" id="receptionMapBtn" href="https://maps.google.com" target="_blank" data-en="📍 Get Directions" data-ms="📍 Dapatkan Arah">📍 Get Directions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Countdown -->
+    <section class="countdown-section">
+      <div class="countdown-bg"></div>
+      <p class="countdown-label" data-en="Counting Down To Our Special Day" data-ms="Mengira Hari Menuju Hari Istimewa Kami" id="txt-countdown">Counting Down To Our Special Day</p>
+      <div class="countdown-timer" id="countdownTimer">
+        <div class="timer-unit">
+          <span class="timer-num" id="cdDays">00</span>
+          <span class="timer-lbl" data-en="Days" data-ms="Hari" id="txt-days">Days</span>
+        </div>
+        <span class="timer-colon">:</span>
+        <div class="timer-unit">
+          <span class="timer-num" id="cdHours">00</span>
+          <span class="timer-lbl" data-en="Hours" data-ms="Jam" id="txt-hours">Hours</span>
+        </div>
+        <span class="timer-colon">:</span>
+        <div class="timer-unit">
+          <span class="timer-num" id="cdMinutes">00</span>
+          <span class="timer-lbl" data-en="Minutes" data-ms="Minit" id="txt-minutes">Minutes</span>
+        </div>
+        <span class="timer-colon">:</span>
+        <div class="timer-unit">
+          <span class="timer-num" id="cdSeconds">00</span>
+          <span class="timer-lbl" data-en="Seconds" data-ms="Saat" id="txt-seconds">Seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: RSVP -->
+    <section class="rsvp-section">
+      <div class="rsvp-header">
+        <h2 class="section-title" data-en="RSVP" data-ms="Pengesahan Kehadiran" id="txt-rsvp-title">RSVP</h2>
+        <div class="title-underline">✦</div>
+        <p class="rsvp-sub" data-en="Kindly confirm your attendance" data-ms="Sila sahkan kehadiran anda" id="txt-rsvp-sub">Kindly confirm your attendance</p>
+      </div>
+
+      <div class="rsvp-form-container">
+        <div class="rsvp-field">
+          <label data-en="Your Name" data-ms="Nama Anda" id="lbl-name">Your Name</label>
+          <input type="text" id="rsvpName" placeholder="Enter your name" />
+        </div>
+        <div class="rsvp-field">
+          <label data-en="Phone Number" data-ms="Nombor Telefon" id="lbl-phone">Phone Number</label>
+          <input type="tel" id="rsvpPhone" placeholder="+60 12-345 6789" />
+        </div>
+        <div class="rsvp-field">
+          <label data-en="Number of Guests" data-ms="Bilangan Tetamu" id="lbl-guests">Number of Guests</label>
+          <select id="rsvpGuests">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5+">5+</option>
+          </select>
+        </div>
+        <div class="rsvp-field rsvp-attend-row">
+          <label data-en="Will you attend?" data-ms="Adakah anda akan hadir?" id="lbl-attend">Will you attend?</label>
+          <div class="rsvp-radio-group">
+            <label class="radio-label">
+              <input type="radio" name="attend" value="yes" checked />
+              <span data-en="Yes, I'll be there! 🎉" data-ms="Ya, saya akan hadir! 🎉" id="txt-yes">Yes, I'll be there! 🎉</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="attend" value="no" />
+              <span data-en="Sorry, can't make it 😔" data-ms="Maaf, tidak dapat hadir 😔" id="txt-no">Sorry, can't make it 😔</span>
+            </label>
+          </div>
+        </div>
+        <div class="rsvp-field">
+          <label data-en="Message / Wishes (optional)" data-ms="Pesanan / Ucapan (pilihan)" id="lbl-msg">Message / Wishes (optional)</label>
+          <textarea id="rsvpMsg" rows="3" placeholder="Your wishes for the couple..."></textarea>
+        </div>
+
+        <button class="rsvp-submit-btn" onclick="submitRSVP()" data-en="Send RSVP ✨" data-ms="Hantar Pengesahan ✨" id="btn-rsvp">Send RSVP ✨</button>
+
+        <div class="rsvp-success" id="rsvpSuccess">
+          <p id="rsvp-success-msg" data-en="Thank you! We look forward to seeing you 💕" data-ms="Terima kasih! Kami tidak sabar untuk bertemu anda 💕">Thank you! We look forward to seeing you 💕</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Wishes Wall -->
+    <section class="wishes-section">
+      <div class="wishes-header">
+        <h2 class="section-title" data-en="Wishes & Prayers" data-ms="Ucapan & Doa" id="txt-wishes-title">Wishes & Prayers</h2>
+        <div class="title-underline">✦</div>
+      </div>
+      <div class="wishes-wall" id="wishesWall">
+        <!-- Wishes dynamically added here -->
+        <div class="wish-card">
+          <p class="wish-text">"Congratulations! May your love story be eternal and blessed. 💕"</p>
+          <p class="wish-from">— Siti Rahimah</p>
+        </div>
+        <div class="wish-card">
+          <p class="wish-text">"Semoga perkahwinan ini diberkati Allah. Amin 🤲"</p>
+          <p class="wish-from">— Encik Ramli</p>
+        </div>
+        <div class="wish-card">
+          <p class="wish-text">"Wishing you both a lifetime of happiness and love!"</p>
+          <p class="wish-from">— The Lim Family</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Footer -->
+    <footer class="invite-footer">
+      <div class="footer-names" id="footerNames">Ahmad & Rina</div>
+      <div class="footer-date" id="footerDate">14 · 02 · 2026</div>
+      <p class="footer-quote" data-en="With Love & Gratitude 💕" data-ms="Dengan Kasih & Rasa Syukur 💕" id="txt-footer-quote">With Love & Gratitude 💕</p>
+    </footer>
+
+  </div><!-- end .full-invite -->
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/bgm.js"></script>
+  <script src="js/petals.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/rsvp.js"></script>
+  <script src="js/scroll.js"></script>
+
+</body>
+</html>
